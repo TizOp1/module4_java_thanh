@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Remake Barber - Contact</title>
+  <link rel="icon" href="img/Fevicon.png" type="image/png">
+
+  <link rel="stylesheet" href="vendors/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendors/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="vendors/themify-icons/themify-icons.css">
+  <link rel="stylesheet" href="vendors/linericon/style.css">
+  <link rel="stylesheet" href="vendors/owl-carousel/owl.theme.default.min.css">
+  <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-box {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 30px;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      position: relative;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .close-btn {
+      color: #aaa;
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .close-btn:hover {
+      color: #333;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 20px 0;
+      display: inline-block;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    .modal-submit {
+      background-color: #3f51b5;
+      color: white;
+      padding: 12px 20px;
+      margin: 8px 0;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .modal-submit:hover {
+      background-color: #2c3e50;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header_area">
+    <div class="main_menu">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container box_1620">
+          <a class="navbar-brand logo_h" th:href="@{/}"><img src="img/logo.png" alt=""></a>
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+
+          <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+            <ul class="nav navbar-nav menu_nav justify-content-center">
+              <li class="nav-item"><a class="nav-link" th:href="@{/}">Home</a></li>
+              <li class="nav-item"><a class="nav-link" th:href="@{/archive}">Archive</a></li>
+              <li class="nav-item"><a class="nav-link" th:href="@{/category}">Category</a>
+              <li class="nav-item submenu dropdown">
+                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true"
+                  aria-expanded="false">Pages</a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item"><a class="nav-link" th:href="@{/}">Blog Details</a></li>
+                </ul>
+              </li>
+              <li class="nav-item active"><a class="nav-link" th:href="@{/contact}">Contact</a></li>
+            </ul>
+
+            <ul class="nav navbar-nav navbar-right" style="align-items: center;">
+              <li th:if="${currentUser != null}" class="nav-item submenu dropdown">
+                <a href="#" class="nav-link dropdown-toggle d-inline-flex align-items-center" data-toggle="dropdown"
+                  role="button" aria-haspopup="true" aria-expanded="false" style="color: #333; font-weight: bold;">
+                  Hi, <span th:text="${currentUser.username}">User</span>
+                </a>
+                <ul class="dropdown-menu">
+                  <li class="nav-item" th:if="${currentUser.role == 'ROLE_ADMIN'}">
+                    <a class="nav-link" href="/admin/blogs" style="color: red; font-weight: bold;">
+                      <i class="ti-settings"></i> Quản Lý Admin
+                    </a>
+                  </li>
+                  <li class="nav-item"><a class="nav-link" href="/create-blog">Viết Blog Mới</a></li>
+                  <li class="nav-item"><a class="nav-link" href="/my-blogs">Blog Của Tôi</a></li>
+                  <li class="nav-item"><a class="nav-link" href="/logout">Đăng Xuất</a></li>
+                </ul>
+              </li>
+              <button th:unless="${currentUser != null}" onclick="openModal()" class="button"
+                style="padding: 10px 25px; border-radius: 20px; border:none; background: #3f51b5; color: white; cursor: pointer; white-space: nowrap;">
+                Đăng Nhập
+              </button>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <section class="mb-30px">
+    <div class="container">
+      <div class="hero-banner hero-banner--sm">
+        <div class="hero-banner__content">
+          <h1>Contact Us</h1>
+          <nav aria-label="breadcrumb" class="banner-breadcrumb">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-margin--small section-margin">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-lg-3 mb-4 mb-md-0">
+          <div class="media contact-info">
+            <span class="contact-info__icon"><i class="ti-home"></i></span>
+            <div class="media-body">
+              <h3>Ho Chi Minh City</h3>
+              <p>University of Science</p>
+            </div>
+          </div>
+          <div class="media contact-info">
+            <span class="contact-info__icon"><i class="ti-email"></i></span>
+            <div class="media-body">
+              <h3><a href="mailto:support@colorlib.com">support@travelblog.com</a></h3>
+              <p>Send us your query anytime!</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 col-lg-9">
+          <form class="form-contact contact_form" action="#" method="post" id="contactForm">
+            <div class="row">
+              <div class="col-lg-5">
+                <div class="form-group">
+                  <input class="form-control" name="name" id="name" type="text" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                  <input class="form-control" name="email" id="email" type="email" placeholder="Enter email address">
+                </div>
+                <div class="form-group">
+                  <input class="form-control" name="subject" id="subject" type="text" placeholder="Enter Subject">
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="form-group">
+                  <textarea class="form-control different-control w-100" name="message" id="message" cols="30" rows="5"
+                    placeholder="Enter Message"></textarea>
+                </div>
+              </div>
+            </div>
+            <div class="form-group text-center text-md-right mt-3">
+              <button type="submit" class="button button--active button-contactForm">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-area section-padding">
+    <div class="container">
+      <div class="footer-bottom d-flex justify-content-center align-items-center flex-wrap">
+        <p class="footer-text m-0">Copyright &copy; All rights reserved</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="idLoginModal" class="modal-overlay">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 style="text-align: center; color: #333; margin-bottom: 20px;">Đăng Nhập</h2>
+      <form action="/login" method="post">
+        <label for="username" style="font-weight: 500;">Tên đăng nhập</label>
+        <input type="text" placeholder="Nhập username" name="username" class="modal-input" required>
+        <label for="password" style="font-weight: 500;">Mật khẩu</label>
+        <input type="password" placeholder="Nhập mật khẩu" name="password" class="modal-input" required>
+        <button type="submit" class="modal-submit">ĐĂNG NHẬP NGAY</button>
+      </form>
+      <div style="text-align: center; margin-top: 15px; font-size: 14px;">
+        <p>Chưa có tài khoản? <a href="/register" style="color: #3f51b5; font-weight: bold;">Đăng ký tại đây</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendors/jquery/jquery-3.2.1.min.js"></script>
+  <script src="vendors/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="vendors/owl-carousel/owl.carousel.min.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    var modal = document.getElementById("idLoginModal");
+    function openModal() { modal.style.display = "block"; }
+    function closeModal() { modal.style.display = "none"; }
+    window.onclick = function (event) { if (event.target == modal) { modal.style.display = "none"; } }
+  </script>
+</body>
+
+</html>

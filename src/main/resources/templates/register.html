@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Ký - Travel Blog</title>
+    <link rel="icon" href="img/Fevicon.png" type="image/png">
+
+    <link rel="stylesheet" href="vendors/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendors/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="vendors/themify-icons/themify-icons.css">
+    
+    <style>
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        /* Container chính */
+        .register-container {
+            background-color: #fff;
+            width: 900px;
+            max-width: 90%;
+            height: 550px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* Phần hình ảnh bên trái */
+        .register-left {
+            flex: 1;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('img/blog/blog-slider/blog-slide1.png'); /* Dùng ảnh có sẵn trong project */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .register-left h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .register-left p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Phần Form bên phải */
+        .register-right {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .register-right h3 {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        /* Style cho Input */
+        .input-group-custom {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group-custom input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            outline: none;
+            transition: all 0.3s;
+            background: #f9f9f9;
+        }
+
+        .input-group-custom input:focus {
+            border-color: #3f51b5;
+            background: #fff;
+            box-shadow: 0 0 5px rgba(63, 81, 181, 0.2);
+        }
+
+        .input-group-custom i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        /* Nút Đăng ký */
+        .btn-register {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(to right, #3f51b5, #5e72e4);
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(63, 81, 181, 0.4);
+        }
+
+        /* Link chuyển hướng */
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #3f51b5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Nút quay về Home */
+        .back-home {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #999;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        .back-home:hover {
+            color: #333;
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            .register-container {
+                flex-direction: column;
+                height: auto;
+            }
+            .register-left {
+                padding: 30px;
+                min-height: 200px;
+            }
+            .register-right {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-container">
+        <div class="register-left">
+            <h2>Welcome Back!</h2>
+            <p>Khám phá những vùng đất mới và chia sẻ hành trình của bạn với thế giới.</p>
+        </div>
+
+        <div class="register-right">
+            <a href="/" class="back-home" title="Về trang chủ">&times;</a>
+
+            <h3>Tạo tài khoản</h3>
+
+            <form action="/register" method="post">
+                
+                <div class="input-group-custom">
+                    <i class="ti-user"></i>
+                    <input type="text" name="username" placeholder="Tên đăng nhập" required>
+                </div>
+
+                <div class="input-group-custom">
+                    <i class="ti-email"></i>
+                    <input type="email" name="email" placeholder="Địa chỉ Email" required>
+                </div>
+
+                <div class="input-group-custom">
+                    <i class="ti-lock"></i>
+                    <input type="password" name="password" placeholder="Mật khẩu" required>
+                </div>
+
+                <button type="submit" class="btn-register">ĐĂNG KÝ NGAY</button>
+            </form>
+
+            <div class="login-link">
+                Bạn đã có tài khoản? <a href="#" onclick="window.location.href='/'">Đăng nhập tại trang chủ</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

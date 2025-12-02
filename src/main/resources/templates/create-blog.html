@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${isEdit} ? 'Chỉnh Sửa Bài Viết' : 'Tạo Bài Viết Mới'">Create Blog</title>
+  
+  <link rel="stylesheet" href="vendors/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendors/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="vendors/themify-icons/themify-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body { background-color: #f8f9fa; }
+    .blog-form-wrapper {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        max-width: 900px;
+        margin: 50px auto;
+    }
+    .form-heading {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+        font-weight: bold;
+    }
+    .form-group label {
+        font-weight: 600;
+        color: #555;
+    }
+    .btn-action {
+        background: linear-gradient(90deg, #3f51b5 0%, #5e72e4 100%);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: 0.3s;
+        width: 100%;
+    }
+    .btn-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(63, 81, 181, 0.3);
+        color: white;
+    }
+    .back-link {
+        display: block;
+        margin-bottom: 20px;
+        color: #6c757d;
+        text-decoration: none;
+    }
+    .back-link:hover { color: #3f51b5; }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="blog-form-wrapper">
+        <a th:href="@{/}" class="back-link"><i class="ti-arrow-left"></i> Quay lại trang chủ</a>
+        
+        <h2 class="form-heading" th:text="${isEdit} ? 'Cập Nhật Bài Viết' : 'Viết Blog Mới'"></h2>
+
+        <form th:action="@{/save-blog}" method="post" enctype="multipart/form-data" th:object="${blog}">
+            
+            <input type="hidden" th:field="*{id}">
+
+            <div class="row">
+                <div class="col-md-12 form-group">
+                    <label for="title">Tiêu đề bài viết (*)</label>
+                    <input type="text" class="form-control" id="title" th:field="*{title}" 
+                           placeholder="Ví dụ: Kinh nghiệm du lịch Đà Nẵng..." required>
+                </div>
+
+                <div class="col-md-6 form-group">
+                    <label for="location">Địa điểm check-in (*)</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="ti-location-pin"></i></span>
+                        </div>
+                        <input type="text" class="form-control" id="location" th:field="*{location}" 
+                               placeholder="Ví dụ: Hội An, Việt Nam" required>
+                    </div>
+                </div>
+
+                <div class="col-md-6 form-group">
+                    <label for="isPublic">Chế độ hiển thị</label>
+                    <select class="form-control" id="isPublic" th:field="*{public}">
+                        <option value="true">Công Khai (Mọi người đều thấy)</option>
+                        <option value="false">Riêng Tư (Chỉ mình tôi thấy)</option>
+                    </select>
+                </div>
+
+                <div class="col-md-12 form-group">
+                    <label for="imageFile">Hình ảnh đại diện</label>
+                    <input type="file" class="form-control-file border p-2" id="imageFile" name="imageFile" accept="image/*">
+                    
+                    <small class="text-muted" th:if="${isEdit}">
+                        * Đã có ảnh. Nếu bạn không chọn ảnh mới, hệ thống sẽ giữ lại ảnh cũ.
+                    </small>
+                </div>
+
+                <div class="col-md-12 form-group">
+                    <label for="shortDescription">Mô tả ngắn (Hiển thị ở trang danh sách)</label>
+                    <textarea class="form-control" id="shortDescription" th:field="*{shortDescription}" 
+                              rows="3" placeholder="Tóm tắt nội dung chính của chuyến đi..." required></textarea>
+                </div>
+
+                <div class="col-md-12 form-group">
+                    <label for="longDescription">Nội dung chi tiết</label>
+                    <textarea class="form-control" id="longDescription" th:field="*{longDescription}" 
+                              rows="10" placeholder="Kể chi tiết về hành trình của bạn..." required></textarea>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-action">
+                    <i class="ti-save"></i> <span th:text="${isEdit} ? 'Lưu Thay Đổi' : 'Đăng Bài Viết'"></span>
+                </button>
+            </div>
+        </form>
+        </div>
+  </div>
+
+</body>
+</html>

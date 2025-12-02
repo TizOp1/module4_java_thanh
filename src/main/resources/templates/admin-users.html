@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý Người Dùng</title>
+    <link rel="stylesheet" href="/vendors/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/vendors/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .admin-header { background: #343a40; color: white; padding: 15px 0; }
+        .sidebar { 
+            min-height: 100vh; 
+            background: #f8f9fa; 
+            border-right: 1px solid #dee2e6; 
+            padding-top: 20px;
+            /* Đảm bảo sidebar luôn click được */
+            position: relative;
+            z-index: 10;
+        }
+        .sidebar a { display: block; padding: 10px 20px; color: #333; text-decoration: none; font-weight: 500; }
+        .sidebar a:hover, .sidebar a.active { background: #e9ecef; color: #007bff; border-left: 4px solid #007bff; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-header">
+        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+            <h3 class="m-0"><i class="ti-shield"></i> Admin Panel</h3>
+            <div>
+                <span>Xin chào, <b th:text="${currentUser.username}">Admin</b></span>
+                <a href="/" class="btn btn-outline-light btn-sm ml-3">Về Trang Chủ</a>
+                <a href="/logout" class="btn btn-danger btn-sm ml-2">Đăng Xuất</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <a href="/admin/blogs"><i class="ti-notepad"></i> Quản lý Bài Viết</a>
+                <a href="/admin/users" class="active"><i class="ti-user"></i> Quản lý Người Dùng</a>
+            </div>
+
+            <div class="col-md-10 p-4">
+                <h4 class="mb-4">Danh Sách Người Dùng Hệ Thống</h4>
+                
+                <table class="table table-striped table-bordered bg-white">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Vai Trò (Role)</th>
+                            <th>ID Hệ Thống</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="user, iStat : ${users}">
+                            <td th:text="${iStat.count}">1</td>
+                            <td style="font-weight: bold; color: #333;" th:text="${user.username}">Username</td>
+                            <td th:text="${user.email}">email@example.com</td>
+                            
+                            <td>
+                                <span th:if="${user.role == 'ROLE_ADMIN' || user.role == 'ADMIN'}" 
+                                      class="badge badge-danger">ADMIN</span>
+                                
+                                <span th:if="${user.role == 'ROLE_USER' || user.role == 'USER'}" 
+                                      class="badge badge-info">USER</span>
+                                      
+                                <span th:unless="${user.role == 'ROLE_ADMIN' || user.role == 'ADMIN' || user.role == 'ROLE_USER' || user.role == 'USER'}" 
+                                      class="badge badge-secondary" th:text="${user.role}">Khác</span>
+                            </td>
+                            
+                            <td class="text-muted small" th:text="${user.id}">ID</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

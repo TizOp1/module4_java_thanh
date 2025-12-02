@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Quản lý Bài Viết</title>
+    <link rel="stylesheet" href="/vendors/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/vendors/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .admin-header { background: #343a40; color: white; padding: 15px 0; }
+        .sidebar { min-height: 100vh; background: #f8f9fa; border-right: 1px solid #dee2e6; padding-top: 20px; }
+        .sidebar a { display: block; padding: 10px 20px; color: #333; text-decoration: none; font-weight: 500; }
+        .sidebar a:hover, .sidebar a.active { background: #e9ecef; color: #007bff; border-left: 4px solid #007bff; }
+        .badge-private { background-color: #6c757d; color: white; }
+        .badge-public { background-color: #28a745; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-header">
+        <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+            <h3 class="m-0"><i class="ti-shield"></i> Admin Panel</h3>
+            <div>
+                <span>Xin chào, <b th:text="${currentUser.username}">Admin</b></span>
+                <a href="/" class="btn btn-outline-light btn-sm ml-3">Trang Chủ</a>
+                <a href="/logout" class="btn btn-danger btn-sm ml-2">Đăng Xuất</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <a href="/admin/blogs" class="active"><i class="ti-notepad"></i> Quản lý Bài Viết</a>
+                <a href="/admin/users"><i class="ti-user"></i> Quản lý Người Dùng</a>
+            </div>
+
+            <div class="col-md-10 p-4">
+                <h4 class="mb-4">Danh Sách Tất Cả Bài Viết</h4>
+                
+                <table class="table table-hover table-bordered bg-white">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>#</th>
+                            <th style="width: 15%">Tác Giả</th>
+                            <th style="width: 40%">Tiêu Đề</th>
+                            <th>Ngày Đăng</th>
+                            <th>Trạng Thái</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="blog, iStat : ${blogs}">
+                            <td th:text="${iStat.count}">1</td>
+                            <td>
+                                <i class="ti-user"></i> <span th:text="${blog.authorName}" style="font-weight: bold; color: #007bff;">User</span>
+                            </td>
+                            <td>
+                                <a th:href="@{/blog-details(id=${blog.id})}" th:text="${blog.title}" target="_blank">Tiêu đề</a>
+                            </td>
+                            <td th:text="${#dates.format(blog.publishDate, 'dd/MM/yyyy')}">Date</td>
+                            <td class="text-center">
+                                <span th:if="${blog.public}" class="badge badge-public">Công khai</span>
+                                <span th:unless="${blog.public}" class="badge badge-private">Riêng tư</span>
+                            </td>
+                            <td class="text-center">
+                                <a th:href="@{/delete-blog(id=${blog.id})}" class="btn btn-danger btn-sm" 
+                                   onclick="return confirm('CẢNH BÁO: Xóa bài viết này sẽ mất vĩnh viễn?');">
+                                    <i class="ti-trash"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

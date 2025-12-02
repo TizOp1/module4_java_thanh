@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blog Của Tôi</title>
+    <link rel="stylesheet" href="vendors/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendors/themify-icons/themify-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header_area">
+        <div class="container text-center py-3">
+            <a th:href="@{/}" class="btn btn-link">← Về Trang Chủ</a>
+            <h3>Quản Lý Bài Viết Của <span th:text="${currentUser.username}">User</span></h3>
+        </div>
+    </header>
+
+    <div class="container mt-4">
+        <div class="row mb-3">
+            <div class="col text-right">
+                <a th:href="@{/create-blog}" class="button" style="background:#28a745; color:white; padding:10px 20px; border-radius:5px; text-decoration:none;">
+                    + Viết Bài Mới
+                </a>
+            </div>
+        </div>
+
+        <table class="table table-hover table-bordered bg-white" style="box-shadow: 0 0 10px rgba(0,0,0,0.05);">
+            <thead class="thead-dark">
+                <tr>
+                    <th style="width: 5%">#</th>
+                    <th style="width: 10%">Ảnh</th>
+                    <th style="width: 35%">Tiêu đề</th>
+                    <th style="width: 15%">Ngày đăng</th>
+                    <th style="width: 10%">Trạng thái</th>
+                    <th style="width: 10%">Bình luận</th>
+                    <th style="width: 15%">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="blog, iStat : ${myBlogs}">
+                    <td th:text="${iStat.count}">1</td>
+                    <td>
+                        <img th:if="${blog.images != null && !blog.images.empty}" 
+                             th:src="${blog.images[0]}" style="width: 60px; height: 60px; object-fit: cover;">
+                    </td>
+                    <td>
+                        <a th:href="@{/blog-details(id=${blog.id})}" th:text="${blog.title}" style="font-weight:bold; color:#333;">Tiêu đề</a>
+                        <br>
+                        <small class="text-muted" th:text="${blog.location}"></small>
+                    </td>
+                    <td th:text="${#dates.format(blog.publishDate, 'dd/MM/yyyy')}">Date</td>
+                    <td>
+                        <span th:if="${blog.public}" class="badge badge-success">Công khai</span>
+                        <span th:unless="${blog.public}" class="badge badge-secondary">Riêng tư</span>
+                    </td>
+                    <td class="text-center" th:text="${blog.commentCount}">0</td>
+                    <td>
+                        <a th:href="@{/edit-blog(id=${blog.id})}" class="btn btn-sm btn-primary" title="Sửa"><i class="ti-pencil"></i></a>
+                        <a th:href="@{/delete-own-blog(id=${blog.id})}" class="btn btn-sm btn-danger" 
+                           onclick="return confirm('Bạn có chắc muốn xóa bài viết này không?');" title="Xóa"><i class="ti-trash"></i></a>
+                    </td>
+                </tr>
+                <tr th:if="${myBlogs.empty}">
+                    <td colspan="7" class="text-center">Bạn chưa có bài viết nào. Hãy tạo bài viết đầu tiên!</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
